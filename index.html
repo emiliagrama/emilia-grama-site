@@ -12,27 +12,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-
-
-<script>
-    window.LesnoiseConfig = {
-      apiUrl: "https://lesnoise-api-b5407e4f19e1.herokuapp.com",
-      cableUrl: "wss://lesnoise-api-b5407e4f19e1.herokuapp.com/cable"
-    };
-  </script>
-
-  <script crossorigin src="https://lesnoise-frontend.vercel.app/lesnoise-widget.js"></script>
-
-  <script>
-    const lesnoiseParams = new URLSearchParams(window.location.search);
-    const lesnoiseReviewToken = lesnoiseParams.get("lesnoise_review");
-
-    if (lesnoiseReviewToken) {
-      Lesnoise.init({
-        reviewToken: lesnoiseReviewToken
-      });
-    }
-  </script>
-
   </body>
 </html>

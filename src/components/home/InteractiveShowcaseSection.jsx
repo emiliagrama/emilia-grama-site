@@ -1,11 +1,32 @@
-import { useEffect, useRef, useState } from "react";
-import DistortionCanvas from "./DistortionCanvas";
-import GlassBreakCanvas from "./GlassBreakCanvas";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
+
+const DistortionCanvas = lazy(() => import("./DistortionCanvas"));
+const GlassBreakCanvas = lazy(() => import("./GlassBreakCanvas"));
 import "../../styles/interactiveShowcaseSection.css";
 
 export default function InteractiveShowcaseSection() {
   const sectionRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -67,7 +88,11 @@ export default function InteractiveShowcaseSection() {
                 pointerEvents: distortionOpacity > 0.1 ? "auto" : "none",
               }}
             >
-              <DistortionCanvas isActive={true} />
+              {hasEntered && (
+                <Suspense fallback={null}>
+                  <DistortionCanvas isActive={true} />
+                </Suspense>
+              )}
             </div>
 
             <div
@@ -78,7 +103,11 @@ export default function InteractiveShowcaseSection() {
                 pointerEvents: glassOpacity > 0.5 ? "auto" : "none",
               }}
             >
-              <GlassBreakCanvas isActive={true} />
+              {hasEntered && (
+                <Suspense fallback={null}>
+                  <GlassBreakCanvas isActive={true} />
+                </Suspense>
+              )}
             </div>
           </div>
         </div>
