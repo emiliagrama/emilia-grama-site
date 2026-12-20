@@ -15,7 +15,7 @@ const particles = useMemo(() => {
   const centerX = 62;
   const centerY = 38;
 
-  return Array.from({ length: 54 }, (_, i) => {
+  return Array.from({ length: 25 }, (_, i) => {
     const layer = Math.random();
 
     // BACKGROUND
