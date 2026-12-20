@@ -497,7 +497,7 @@
 
 /* individual projects */
 .projectLesnoise .projectThumbPlaceholder {
-  background-image: url("/images/universe/LesNoise.png");
+  background-image: url("/images/universe/LesNoise.webp");
   background-size: cover;
   background-position: center;
   filter: brightness(.55) contrast(1.15) saturate(.85);
