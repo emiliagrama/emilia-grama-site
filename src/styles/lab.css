@@ -188,8 +188,13 @@ padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 34px);  margin: 0 0 clamp(15p
 }
 .libPanel--placeholder{ opacity: 0.6; padding: 22px; }
 
-.libRow{ display:flex; flex-wrap:wrap; gap: 12px; }
-
+.libGroupLabel {
+  margin: 18px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
 
 .libSection__header h2{
   position: relative;
@@ -435,27 +440,6 @@ padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 34px);  margin: 0 0 clamp(15p
     max-width: 52ch; /* prevents super long lines on big phones */
   }
 
-  /* Button groups ("Neon / Gold / Outline / Ghost", shapes, lab chips) */
-  .libRow{
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  /* Make buttons fill grid cells nicely */
-  .libRow .uiBtn,
-  .libRow button{
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* If you have some rows that should be 3 columns on wider phones */
-  @media (min-width: 520px){
-    .libRow{
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
   /* Group labels ("Styles", "Shapes", "Lab") */
   .libGroupLabel{
     margin-top: 14px;
@@ -528,19 +512,6 @@ padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 34px);  margin: 0 0 clamp(15p
     border-radius: 20px;
   }
 
-  /* Button rows on tablet: 3 columns feels best */
-  .libRow{
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .libRow .uiBtn,
-  .libRow button{
-    width: 100%;
-    justify-content: center;
-  }
-
   /* Labels */
   .libGroupLabel{
     margin-top: 16px;
@@ -611,10 +582,6 @@ padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 34px);  margin: 0 0 clamp(15p
       0 0 0 0 rgba(255, 80, 80, 0);
   }
 }
-
-
-
-
 
 
 /* =========================

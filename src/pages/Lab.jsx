@@ -1,8 +1,6 @@
 import { useEffect, useMemo } from "react";
-/* import Button from "../components/Button"; */
 import Card from "../components/Card";
 import Form from "../components/Form";
-/* import Navbar from "../components/Navbar"; */
 import HugoPlayer from "../components/HugoPlayer";
 import InfiniteCarousel from "../components/InfiniteCarousel";
 import ControlledChaos from "../components/lab/ControlledChaos";
@@ -73,7 +71,6 @@ export default function Experiments() {
     };
   }, [ids]);
 
-  
   return (
     <main className="libPage">
       <div className="libShell">
@@ -223,8 +220,6 @@ export default function Experiments() {
                   Perfect for “worlds”, galleries, and visual portfolio items.
                 </Card>
 
-
-
                 <Card
                   variant="flip"
                   eyebrow="Flip"
@@ -269,145 +264,6 @@ export default function Experiments() {
         ↑
       </a>
       
-        {/* Nav */}
-          {/* <div className="libSection" id="nav">
-            <header className="libSection__header">
-              <div className="navSectionHead">
-                <div>
-                  <h2>
-                    Navbars <span className="libPulse" aria-hidden="true" />
-                  </h2>
-                  <p>Variants of a reusable component.</p>
-                </div>
-
-                <div className="navPreviewToggle" role="group" aria-label="Navbar preview">
-                  <button
-                    type="button"
-                    className={`navPreviewBtn ${navPreview === "desktop" ? "is-active" : ""}`}
-                    onClick={() => setNavPreview("desktop")}
-                  >
-                    Desktop
-                  </button>
-                  <button
-                    type="button"
-                    className={`navPreviewBtn ${navPreview === "mobile" ? "is-active" : ""}`}
-                    onClick={() => setNavPreview("mobile")}
-                  >
-                    Mobile
-                  </button>
-                </div>
-              </div>
-            </header>
-
-            <div className="navContainer">
-              <div className={`demoViewport ${navPreview === "mobile" ? "demoViewport--mobile" : ""}`}>
-                <div className="navDemoStack">
-                    <div className="demoRow">
-                      <span className="demoTag">Base</span>
-                      <Navbar
-                        variant="base"
-                        brand="EMILIA GRAMA"
-                        links={[
-                          { label: "Work", href: "/#projects" },
-                          { label: "Experiments", href: "/experiments#top" },
-                        ]}
-                        ctaLabel="Contact"
-                        ctaHref="/contact"
-                      />
-                    </div>
-
-                  <div className="demoRow">
-                    <span className="demoTag">Transparent</span>
-                    <Navbar
-                      variant="transparent"
-                      brand="EMILIA / LAB"
-                      links={[
-                          { label: "Experiments", href: "/experiments#top" },
-                          { label: "Lab", href: "/experiments#lab" },
-                        ]}
-                      ctaLabel="Let's talk"
-                      ctaHref="/contact"
-                    />
-                  </div>
-
-                  <div className="demoRow demoRow--menu">
-                    <span className="demoTag">Minimal (menu)</span>
-                    <Navbar
-                      variant="minimal"
-                      withMenu
-                      brand="EG"
-                        links={[
-                          { label: "Lab", href: "/experiments#lab" },
-                          { label: "Work", href: "/#projects" },
-                        ]}
-                      ctaLabel="Send email"
-                      ctaHref="mailto:emiliagrama@gmail.com?subject=Project%20Inquiry"
-                    />
-                  </div>
-                  <div className="demoRow demoRow--menu">
-                    <span className="demoTag">Lab</span>
-                    <Navbar
-                    variant="lab"
-                    withMenu
-                    brand="EG"
-                      links={[
-                        { label: "Lab", href: "/experiments#lab" },
-                        { label: "Work", href: "/#projects" },
-                      ]}
-                    ctaLabel="Send email"
-                    ctaHref="mailto:emiliagrama@gmail.com?subject=Project%20Inquiry"
-                  /></div>
-                </div>
-              </div>
-            </div>
-          </div> */}
-
-      {/* Buttons */}
-          {/* <div className="libSection" id="buttons">
-            <header className="libSection__header">
-              <h2>
-                Buttons <span className="libPulse" aria-hidden="true" />
-              </h2>
-              <p>Variants for hierarchy, interaction, and emphasis.</p>
-            </header>
-
-            <div className="libPanel">
-              <p className="libGroupLabel">Styles</p>
-              <div className="libRow">
-                <Button variant="gold">Gold</Button>
-                <Button variant="outline" className="uiBtn--ring">
-                  Outline
-                </Button>
-                <Button variant="ghost">Ghost</Button>
-              </div>
-
-              <p className="libGroupLabel">Shapes</p>
-              <div className="libRow">
-                <Button shape="square">Square</Button>
-                <Button shape="cut">Cut</Button>
-                <Button shape="hex">Hex</Button>
-              </div>
-
-              <p className="libGroupLabel__lab">Lab</p>
-              <div className="libRow">
-                <Button variant="media" bgImage="/images/universe/leopard.png">
-                  Noise Pattern
-                </Button>
-                <Button
-                  variant="media"
-                  bgImage="/images/universe/intent-fill.jpg"
-                  bgPosition="50% 60%">
-                  Parallax Texture
-                </Button>
-                <Button variant="pulse" className="uiBtn--pulse">
-                  Pulse Motion
-                </Button>
-
-              </div>
-            </div>
-          </div> */}
-
-
     </main>
   );
 }
