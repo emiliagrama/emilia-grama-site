@@ -24,6 +24,7 @@ function MetalStudio() {
       { position: [1, 4, -3], size: [4, 0.95], color: [8, 8, 8] },
       { position: [5, 2.8, 0.5], size: [0.85, 3.5], color: [5, 5, 5] },
       { position: [0, 6.5, 0.5], size: [4, 4], color: [1.1, 1.1, 1.1] },
+      { position: [-3.6, 5.5, -10], size: [7, 3], color: [0.9, 1.2, 2.5] },
     ];
 
     for (const { position, size, color } of panels) {
@@ -76,7 +77,7 @@ function CameraFit() {
 
   useLayoutEffect(() => {
     // Fit the fully exploded shape at all aspect ratios, not just the button.
-    camera.position.set(3.6, 3.5, 10);
+    camera.position.set(3.6, 8.5, 10);
     camera.lookAt(0, 0.85, 0);
     camera.zoom = Math.min(size.width / 7.3, size.height / 4.55);
     camera.updateProjectionMatrix();
@@ -177,6 +178,49 @@ function makeDebris(data, object) {
   return { group, update, dispose: () => systems.forEach(({ mesh }) => mesh.dispose()) };
 }
 
+function FragmentEngraving({ meshRef }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 128;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.font = "500 46px Arial";
+    ctx.fillStyle = "#bdc7d3";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("F R A G M E N T", 256, 64);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    return texture;
+  }, []);
+
+  useEffect(() => {
+    return () => texture.dispose();
+  }, [texture]);
+
+  return (
+    <mesh
+      ref={meshRef}
+      position={[0, 0.275, 0]}
+      rotation={[-Math.PI / 2, 0, 0]}
+    >
+      <planeGeometry args={[2.3, 0.575]} />
+
+      <meshBasicMaterial
+        map={texture}
+        transparent
+        opacity={0.95}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
 function FragmentModel({ activation, reducedMotion, onReady, onDone }) {
   const gltf = useLoader(GLTFLoader, MODEL);
   const debrisText = useLoader(THREE.FileLoader, DEBRIS);
@@ -187,6 +231,7 @@ function FragmentModel({ activation, reducedMotion, onReady, onDone }) {
   const playback = useRef(null);
   const running = useRef(false);
   const lastActivation = useRef(0);
+  const engravingRef = useRef(null);
 
   const plumes = useMemo(() => {
     const nodes = [];
@@ -197,8 +242,16 @@ function FragmentModel({ activation, reducedMotion, onReady, onDone }) {
   }, [object]);
 
   const syncPose = useCallback((time) => {
-    for (const node of plumes) node.visible = node.scale.lengthSq() > 0.0003;
+    for (const node of plumes) {
+      node.visible = node.scale.lengthSq() > 0.0003;
+    }
+
     particles.update(time);
+
+    if (engravingRef.current) {
+      engravingRef.current.visible =
+        time <= 0.1 || time >= 2.7;
+    }
   }, [plumes, particles]);
 
   useLayoutEffect(() => {
@@ -268,10 +321,14 @@ function FragmentModel({ activation, reducedMotion, onReady, onDone }) {
   });
 
   return (
-    <group dispose={null}>
-      <primitive object={object} />
-      <primitive object={particles.group} />
-    </group>
+    <>
+      <group dispose={null}>
+        <primitive object={object} />
+        <primitive object={particles.group} />
+      </group>
+
+      <FragmentEngraving meshRef={engravingRef} />
+    </>
   );
 }
 

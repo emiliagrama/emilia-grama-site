@@ -98,7 +98,7 @@ export default function ControlledChaos() {
         <h3 className="labExperimentTitle">Unstable Matter</h3>
         <div className="libPanel">
           <p className="labExperimentDesc">
-            Interactive experiments in structural collapse and reconstruction.
+            An interactive 3D experiment exploring metallic fragmentation, particle dynamics and structural reconstruction.
           </p>
 
           <FragmentButton />
