@@ -1,0 +1,78 @@
+/* Fragment — the stage and native interaction surface. */
+.fragmentExperiment {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(320px, 48vw, 440px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg0);
+}
+
+.fragmentExperiment__canvas,
+.fragmentExperiment__poster,
+.fragmentExperiment__trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fragmentExperiment__poster {
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.fragmentExperiment__poster.is-hidden {
+  opacity: 0;
+}
+
+.fragmentExperiment__canvas {
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+}
+
+.fragmentExperiment__trigger {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #b7bfcc;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fragmentExperiment__trigger[aria-disabled="true"] {
+  cursor: default;
+}
+
+.fragmentExperiment__trigger:focus-visible {
+  outline: 1px solid #aeb8c9;
+  outline-offset: -3px;
+}
+
+.fragmentExperiment__hint {
+  font-size: 0.75rem;
+  letter-spacing: 0.11em;
+  color: inherit;
+  transition: color 150ms ease;
+}
+
+.fragmentExperiment__trigger:not([aria-disabled="true"]):hover .fragmentExperiment__hint {
+  color: #f0f3f8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fragmentExperiment__poster,
+  .fragmentExperiment__hint {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import "../../styles/controlledChaos.css";
 import ShaderPanel from "./ShaderPanel";
 import WaveGridCard from "./WaveGridCard";
 import DepthBloomCard from "./DepthBloomCard";
+import FragmentButton from "./FragmentButton";
 
 export default function ControlledChaos() {
   const shaderRef = useRef(null);
@@ -90,6 +91,17 @@ export default function ControlledChaos() {
               </>
             )}
           </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 className="labExperimentTitle">Unstable Matter</h3>
+        <div className="libPanel">
+          <p className="labExperimentDesc">
+            Interactive experiments in structural collapse and reconstruction.
+          </p>
+
+          <FragmentButton />
         </div>
       </div>
     </section>
