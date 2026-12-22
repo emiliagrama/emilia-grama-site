@@ -76,10 +76,17 @@ function CameraFit() {
   const { camera, size, invalidate } = useThree();
 
   useLayoutEffect(() => {
-    // Fit the fully exploded shape at all aspect ratios, not just the button.
-    camera.position.set(3.6, 8.5, 10);
-    camera.lookAt(0, 0.85, 0);
-    camera.zoom = Math.min(size.width / 7.3, size.height / 4.55);
+    const wide = size.width >= 700;
+    const offset = wide ? 0.25 : 0;
+
+    camera.position.set(3.6, 8.5 - offset, 10);
+    camera.lookAt(0, 0.85 - offset, 0);
+
+    camera.zoom = Math.min(
+      size.width / 7.3,
+      size.height / (wide ? 5.6 : 4.55)
+    );
+
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size.width, size.height, invalidate]);

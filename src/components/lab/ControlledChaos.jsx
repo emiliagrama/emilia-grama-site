@@ -82,7 +82,16 @@ export default function ControlledChaos() {
             Interactive visual experiments exploring surface
             distortion and depth fields.
           </p>
+          <div>
+                <h3 className="labExperimentTitle">Unstable Matter</h3>
+                <div className="libPanel">
+                  <p className="labExperimentDesc">
+                    An interactive 3D experiment exploring metallic fragmentation, particle dynamics and structural reconstruction.
+                  </p>
 
+                  <FragmentButton />
+                </div>
+              </div>
           <div className="labCardsRow">
             {showCards && (
               <>
@@ -94,16 +103,7 @@ export default function ControlledChaos() {
         </div>
       </div>
 
-      <div>
-        <h3 className="labExperimentTitle">Unstable Matter</h3>
-        <div className="libPanel">
-          <p className="labExperimentDesc">
-            An interactive 3D experiment exploring metallic fragmentation, particle dynamics and structural reconstruction.
-          </p>
 
-          <FragmentButton />
-        </div>
-      </div>
     </section>
   );
 }
